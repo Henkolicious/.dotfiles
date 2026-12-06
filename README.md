@@ -70,8 +70,8 @@ Deliberately outside this repo, and each one a manual step on a new machine:
 - **The Aspire CLI** — `aspire run` needs it, and it has its own installer rather than
   being a NuGet global tool. bootstrap.ps1 warns when it is missing.
 - **Agent configuration** — `~/.claude` (settings, hooks, skills), `~/.codex`,
-  `~/.agents`. A real part of the environment; it simply lives elsewhere. See
-  "Suggestions" below for the one piece of it the repo does carry.
+  `~/.agents`, `~/.pi`. A real part of the environment; it simply lives elsewhere. See
+  "Suggestions" below for the pieces of it the repo does carry.
 - **`codex` inside WSL** — see the last bullet under "The WSL side".
 
 ## Suggestions
@@ -80,7 +80,7 @@ Deliberately outside this repo, and each one a manual step on a new machine:
 linked, no installer reads it, and taking it is optional. It carries configuration for
 programs whose own directories this repo will not claim.
 
-So far that is one file, `suggested/claude/statusline-command.ps1` — a Claude Code
+One offer is `suggested/claude/statusline-command.ps1` — a Claude Code
 statusline reading
 
 ```
@@ -93,6 +93,12 @@ the install, which is a copy into `~/.claude` and a `statusLine` block in `setti
 
 A copy, not a junction: `~/.claude` holds account and session state alongside its
 settings, and claiming that directory to share one script would be the wrong trade.
+
+The other offer is `suggested/pi/`: how to install the Pi coding agent
+(`npm install -g @earendil-works/pi-coding-agent`) and a settings template that selects
+the xAI provider and `grok-4.7`. `suggested/pi/README.md` has the install. Same trade
+as Claude — copy the two keys into `~/.pi/agent/settings.json` rather than junction
+`~/.pi`, which holds auth and sessions.
 
 ## What lives where
 
@@ -236,7 +242,9 @@ do at all.
   into WSL, so `codex` resolves to the npm shim under `/mnt/c`, which dies on
   `Missing optional dependency @openai/codex-linux-x64`. The alias is kept anyway so the
   set matches on both sides; `npm install -g @openai/codex` inside WSL makes it work.
-  `claude` is already installed natively, so `cc` and `ccd` need nothing.
+  `claude` is already installed natively, so `cc` and `ccd` need nothing. `pi` is not
+  installed by this repo either; the same WSL-side npm install, and a settings template
+  with no secrets, are offered in `suggested/pi/`.
 
 zsh only becomes the login shell once `install.sh` has got through its apt and `chsh`
 steps, and those are the two that ask for a password -- so a run that stopped at the
