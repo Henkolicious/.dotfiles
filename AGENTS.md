@@ -62,16 +62,21 @@ about each. Ask rather than assume.
 - **SSH keys**, GitHub auth (`gh auth login`), any cloud credentials.
 - **The Aspire CLI.** Not a NuGet global tool; it has its own installer. bootstrap.ps1
   reports it as missing but will not install it.
-- **Agent configuration** — `~/.claude`, `~/.codex`, `~/.agents`. Part of the working
-  environment, kept out of this repo on purpose. One piece of it is offered rather than
-  installed: `suggested/claude/` holds a Claude Code statusline that reports context-window
+- **Agent configuration** — `~/.claude`, `~/.codex`, `~/.agents`, `~/.pi`. Part of the working
+  environment, kept out of this repo on purpose. Two pieces are offered rather than
+  installed. `suggested/claude/` holds a Claude Code statusline that reports context-window
   fill and the 5-hour and 7-day rate-limit windows. Offer it if the machine will run Claude
   Code; installing it is a copy plus three lines of `settings.json`, both in that
-  directory's README. Nothing in `suggested/` is linked, and no installer touches it.
+  directory's README. `suggested/pi/` holds the install command for the Pi coding agent
+  and a settings template that selects the xAI provider and `grok-4.7`. Offer it if the
+  machine will run Pi; it is a copy into `~/.pi/agent`, not a junction. Nothing in
+  `suggested/` is linked, and no installer touches it.
 - **`codex` in WSL.** The Windows PATH leaks into the distribution, so `codex` resolves
   to the npm shim under `/mnt/c` and fails on a missing Linux binary.
   `npm install -g @openai/codex` inside WSL fixes it. `claude` is installed natively and
-  needs nothing.
+  needs nothing. `pi` is the same shape as `codex`: install it in the distribution with
+  `npm install -g @earendil-works/pi-coding-agent`. The offer, including the settings
+  template, is `suggested/pi/`.
 
 ## Rules for changing this repo
 
