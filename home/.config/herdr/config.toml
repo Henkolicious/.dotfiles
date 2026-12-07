@@ -7,5 +7,8 @@ onboarding = false
 # New interactive panes open PowerShell 7. Left empty, herdr falls back to $SHELL and
 # then /bin/sh, which on Windows means whatever the environment happens to carry --
 # and the profile that loads starship and the aliases is PowerShell 7's.
-# A TOML literal string, so the backslashes stay backslashes.
-default_shell = 'C:\Program Files\PowerShell\7\pwsh.exe'
+#
+# By name, not by path -- the same reason as in wezterm.lua: the MSI install lands in
+# C:\Program Files\PowerShell\7, but the Store/winget MSIX one lives under a versioned
+# WindowsApps folder, and a path that does not exist leaves herdr with no first tab at all.
+default_shell = 'pwsh.exe'
