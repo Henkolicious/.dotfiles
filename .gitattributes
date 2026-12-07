@@ -1,0 +1,5 @@
+# Check everything out with LF, whatever core.autocrlf says. Git for Windows sets
+# autocrlf=true in its system gitconfig, which would put CRLF in the working tree -- and
+# that working tree is what WSL reads through its symlinks. bash dies on the \r in
+# install.sh, and zsh on the one in zshrc. Every Windows program here reads LF fine.
+* text=auto eol=lf
