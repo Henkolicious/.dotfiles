@@ -13,6 +13,15 @@ typeset -U path            # keep it deduplicated when a login shell re-reads th
 path=("$HOME/.local/bin" "$HOME/.npm-global/bin" $path)
 export PATH
 
+# --- Start in ~ --------------------------------------------------------------
+# wsl.exe inherits the Windows working directory, so `wsl` typed in a PowerShell pane --
+# or a WezTerm split off one -- lands somewhere under /mnt/c rather than at home. Always
+# start in ~ instead. SHLVL 1 is the shell wsl.exe itself started; a shell nested inside
+# another (nvim's :terminal, a `zsh` typed at the prompt) keeps the directory it got.
+if [[ -o interactive && $SHLVL -eq 1 ]]; then
+  cd ~
+fi
+
 # --- Prompt ------------------------------------------------------------------
 # The very same starship.toml PowerShell renders: ~/.config/starship.toml is a symlink
 # onto the repo copy, which is the file STARSHIP_CONFIG points at on the Windows side.

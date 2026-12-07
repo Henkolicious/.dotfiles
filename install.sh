@@ -88,8 +88,13 @@ if $nvim_ok; then
 else
     tmp=$(mktemp -d)
     trap 'rm -rf -- "$tmp"' EXIT
-    for asset in nvim-linux-x86_64.tar.gz nvim-linux64.tar.gz; do
-        # The asset was renamed part-way through the 0.10 series; try both names.
+    # The asset was renamed part-way through the 0.10 series; try both names. ARM64
+    # (Windows on ARM runs an aarch64 distribution) only ever had the new-style name.
+    case $(uname -m) in
+        aarch64|arm64) assets=(nvim-linux-arm64.tar.gz) ;;
+        *)             assets=(nvim-linux-x86_64.tar.gz nvim-linux64.tar.gz) ;;
+    esac
+    for asset in "${assets[@]}"; do
         curl -fsSL -o "$tmp/nvim.tar.gz" \
             "https://github.com/neovim/neovim/releases/latest/download/$asset" && break
     done
