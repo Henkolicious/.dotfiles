@@ -37,7 +37,11 @@ config.color_scheme = 'rose-pine-moon'
 
 -- The PowerShell profile that loads starship lives in Documents\PowerShell, which is
 -- PowerShell 7. WezTerm would otherwise start Windows PowerShell 5.1 and load neither.
-local PWSH = [[C:\Program Files\PowerShell\7\pwsh.exe]]
+--
+-- By name, not by path: the MSI install lands in C:\Program Files\PowerShell\7, but the
+-- Store/winget MSIX one lives under a versioned WindowsApps folder and is reached through
+-- the %LOCALAPPDATA%\Microsoft\WindowsApps\pwsh.exe alias. Both are on PATH.
+local PWSH = 'pwsh.exe'
 config.default_prog = { PWSH, '-NoLogo' }
 
 -- What a new tab offers to start. Spelled out rather than taken from
