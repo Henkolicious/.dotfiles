@@ -73,10 +73,15 @@ about each. Ask rather than assume.
   `suggested/` is linked, and no installer touches it.
 - **`codex` in WSL.** The Windows PATH leaks into the distribution, so `codex` resolves
   to the npm shim under `/mnt/c` and fails on a missing Linux binary.
-  `npm install -g @openai/codex` inside WSL fixes it. `claude` is installed natively and
-  needs nothing. `pi` is the same shape as `codex`: install it in the distribution with
-  `npm install -g @earendil-works/pi-coding-agent`. The offer, including the settings
-  template, is `suggested/pi/`.
+  `npm install -g @openai/codex` inside WSL fixes it. `pi` is the same shape as `codex`:
+  install it in the distribution with `npm install -g @earendil-works/pi-coding-agent`.
+  The offer, including the settings template, is `suggested/pi/`.
+- **Claude Code in WSL.** Not installed by `install.sh`; a fresh distribution has no
+  `claude`, so `cc`/`ccd` fail there. Install the native build from inside WSL with
+  `curl -fsSL https://claude.ai/install.sh | bash`, then check `claude --version` from
+  zsh. Do not follow the installer's suggestion to append a PATH line to `~/.zshrc` -- it
+  is a symlink into this repo and already puts `~/.local/bin` on PATH. The user logs in
+  again on first run; WSL's `~/.claude` is separate from the Windows one.
 
 ## Rules for changing this repo
 

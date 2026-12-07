@@ -242,9 +242,15 @@ do at all.
   into WSL, so `codex` resolves to the npm shim under `/mnt/c`, which dies on
   `Missing optional dependency @openai/codex-linux-x64`. The alias is kept anyway so the
   set matches on both sides; `npm install -g @openai/codex` inside WSL makes it work.
-  `claude` is already installed natively, so `cc` and `ccd` need nothing. `pi` is not
-  installed by this repo either; the same WSL-side npm install, and a settings template
-  with no secrets, are offered in `suggested/pi/`.
+  `pi` is not installed by this repo either; the same WSL-side npm install, and a
+  settings template with no secrets, are offered in `suggested/pi/`.
+- **`cc` and `ccd` need Claude Code installed in the distribution.** A fresh one has no
+  `claude`; install the native build from inside WSL with
+  `curl -fsSL https://claude.ai/install.sh | bash`. It lands in `~/.local/bin`, which the
+  zshrc already puts on PATH -- so ignore the installer's advice to append an `export`
+  to `~/.zshrc`: that file is a symlink into this repo, and the line is redundant. WSL's
+  `~/.claude` is its own, separate from the Windows one: log in again on first run, and
+  the PowerShell statusline in `suggested/claude/` does not apply there.
 
 zsh only becomes the login shell once `install.sh` has got through its apt and `chsh`
 steps, and those are the two that ask for a password -- so a run that stopped at the
