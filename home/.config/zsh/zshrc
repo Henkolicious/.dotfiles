@@ -38,6 +38,7 @@ alias add='git add .'
 alias push='git push'
 alias pull='git pull'
 alias m='git switch main'
+alias lg='lazygit'
 
 # `cls` is a PowerShell built-in (an alias for Clear-Host), so it is one of the names the
 # muscle memory arrives with. `clear` is what it is called here; this keeps both working

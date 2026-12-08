@@ -16,6 +16,7 @@ function add { git add . }
 function push { git push @args }
 function pull { git pull @args }
 function m { git switch main }
+Set-Alias lg lazygit
 
 # Upstream runs both agents unattended. cc stays on plain `claude` -- the permission
 # prompts are the only thing between an agent and this machine -- and the unattended
