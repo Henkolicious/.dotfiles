@@ -244,6 +244,10 @@ do at all.
   set matches on both sides; `npm install -g @openai/codex` inside WSL makes it work.
   `pi` is not installed by this repo either; the same WSL-side npm install, and a
   settings template with no secrets, are offered in `suggested/pi/`.
+- **`lg` is inert until lazygit is installed in the distribution.** bootstrap.ps1 installs
+  it on Windows only, and install.sh does not add it: it is not in noble's archive. The
+  alias is kept anyway so the set matches on both sides; install lazygit inside WSL from
+  its GitHub releases to make it work.
 - **`cc` and `ccd` need Claude Code installed in the distribution.** A fresh one has no
   `claude`; install the native build from inside WSL with
   `curl -fsSL https://claude.ai/install.sh | bash`. It lands in `~/.local/bin`, which the
